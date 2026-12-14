@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#ff6fa5">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>╨б╤Г╨┤╨╛╨║╤Г ЁЯМ╕</title>
+  <title>Судоку 🌸</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,38 +13,38 @@
 
     <header class="header">
       <div class="logo">
-        <span class="logo-icon">ЁЯМ╕</span>
-        <span class="logo-text">╨б╤Г╨┤╨╛╨║╤Г</span>
+        <span class="logo-icon">🌸</span>
+        <span class="logo-text">Судоку</span>
       </div>
       <div class="timer-pill">
-        <span class="timer-icon">тП▒я╕П</span>
+        <span class="timer-icon">⏱</span>
         <span class="timer" id="timer">00:00</span>
       </div>
     </header>
 
     <section class="toolbar">
       <div class="difficulty-select">
-        <label for="difficulty">╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М</label>
+        <label for="difficulty">Сложность</label>
         <select id="difficulty">
-          <option value="easy" data-name="╨Ы╤С╨│╨║╨╕╨╣"
+          <option value="easy" data-name="Лёгкая"
             data-p1="000260701680070090190004500820100040004602900050003028009300074040050036703018000"
-            data-p2="003020600900305001001806400008102900700000008006708200002609500800203009005010300">ЁЯМ╕ ╨Ы╤С╨│╨║╨╕╨╣</option>
-          <option value="medium" data-name="╨б╤А╨╡╨┤╨╜╨╕╨╣" selected
+            data-p2="003020600900305001001806400008102900700000008006708200002609500800203009005010300">🌸 Лёгкая</option>
+          <option value="medium" data-name="Средняя" selected
             data-p1="200080300060070084030500209000105408000000000402706000301007040720040060004010003"
-            data-p2="530070000600195000098000060800060003400803001700020006060000280000419005000080079">ЁЯМ╖ ╨б╤А╨╡╨┤╨╜╨╕╨╣</option>
-          <option value="hard" data-name="╨б╨╗╨╛╨╢╨╜╤Л╨╣"
+            data-p2="530070000600195000098000060800060003400803001700020006060000280000419005000080079">🌸 Средняя</option>
+          <option value="hard" data-name="Сложная"
             data-p1="000000907000420180000705026100904000050000040000507009920108000034059000507000000"
-            data-p2="020608000580009700000040000370000500600000004008000013000020000009800036000306090">ЁЯМ╣ ╨б╨╗╨╛╨╢╨╜╤Л╨╣</option>
-          <option value="expert" data-name="╨н╨║╤Б╨┐╨╡╤А╤В"
+            data-p2="020608000580009700000040000370000500600000004008000013000020000009800036000306090">🌸 Сложная</option>
+          <option value="expert" data-name="Эксперт"
             data-p1="005300000800000020070010500400005300010070006003200080060500009004000030000009700"
-            data-p2="000000010400000000020000000000050407008000300001090000300400200050100000000806000">ЁЯМ║ ╨н╨║╤Б╨┐╨╡╤А╤В</option>
+            data-p2="000000010400000000020000000000050407008000300001090000300400200050100000000806000">🌸 Эксперт</option>
         </select>
       </div>
-      <button class="btn" id="newGameBtn">╨Э╨╛╨▓╨░╤П ╨╕╨│╤А╨░</button>
+      <button class="btn" id="newGameBtn">Новая игра</button>
     </section>
 
     <section class="board-wrap">
-      <div class="board" id="board" aria-label="╨Я╨╛╨╗╨╡ ╤Б╤Г╨┤╨╛╨║╤Г">
+      <div class="board" id="board" aria-label="Поле судоку">
         <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
         <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
         <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
@@ -57,26 +57,26 @@
       </div>
       <div class="overlay" id="overlay" hidden>
         <div class="overlay-card">
-          <div class="overlay-emoji">ЁЯОЙ</div>
-          <h2 id="overlayTitle">╨Я╨╛╨▒╨╡╨┤╨░!</h2>
+          <div class="overlay-emoji">🎉</div>
+          <h2 id="overlayTitle">Победа!</h2>
           <p id="overlayText"></p>
-          <button class="btn btn-primary" id="overlayBtn">╨Ш╨│╤А╨░╤В╤М ╤Б╨╜╨╛╨▓╨░</button>
+          <button class="btn btn-primary" id="overlayBtn">Сыграть ещё</button>
         </div>
       </div>
     </section>
 
     <section class="stats-bar">
       <div class="stat">
-        <span class="stat-label">╨Ю╤И╨╕╨▒╨║╨╕</span>
+        <span class="stat-label">Ошибки</span>
         <span class="stat-value" id="mistakes">0 / 3</span>
       </div>
       <div class="stat">
-        <span class="stat-label">╨Ю╤З╨║╨╕</span>
+        <span class="stat-label">Очки</span>
         <span class="stat-value" id="score">0</span>
       </div>
       <div class="stat">
-        <span class="stat-label">╨б╨╗╨╛╨╢╨╜╨╛╤Б╤В╤М</span>
-        <span class="stat-value" id="diffLabel">╨б╤А╨╡╨┤╨╜╨╕╨╣</span>
+        <span class="stat-label">Сложность</span>
+        <span class="stat-value" id="diffLabel">Средняя</span>
       </div>
     </section>
 
